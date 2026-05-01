@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelVault Digital Store</title>
+  <meta
+    name="description"
+    content="A responsive online store for instant-download digital products including templates, ebooks, and design assets."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="PixelVault home">
+        <span class="brand-mark">PV</span>
+        <span>PixelVault</span>
+      </a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button class="cart-toggle" type="button" aria-controls="cart-panel" aria-expanded="false">
+        Cart <span id="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Instant access digital goods</p>
+        <h1>Launch faster with polished digital products.</h1>
+        <p class="hero-text">
+          Shop practical templates, ebooks, and design packs built for creators,
+          freelancers, and small teams. Buy once, download instantly, and use forever.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#products">Shop products</a>
+          <a class="button button-secondary" href="#delivery">How delivery works</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Featured bundle">
+        <span class="badge">Best value</span>
+        <h2>Creator Launch Bundle</h2>
+        <p>Templates, brand assets, and launch checklists for your next product drop.</p>
+        <strong>$49</strong>
+        <button class="button button-primary" type="button" data-product-id="creator-bundle">
+          Add bundle to cart
+        </button>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="Store highlights">
+      <div>
+        <strong>2k+</strong>
+        <span>happy customers</span>
+      </div>
+      <div>
+        <strong>24/7</strong>
+        <span>instant delivery</span>
+      </div>
+      <div>
+        <strong>30 day</strong>
+        <span>support window</span>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Digital catalog</p>
+        <h2>Choose your next growth tool.</h2>
+        <p>Every product includes lifetime access to the purchased files and future minor updates.</p>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="delivery" class="section split-section">
+      <div>
+        <p class="eyebrow">Simple digital delivery</p>
+        <h2>Checkout today. Download in seconds.</h2>
+      </div>
+      <div class="benefit-list">
+        <article>
+          <h3>Secure checkout ready</h3>
+          <p>Connect checkout to Stripe, Gumroad, Lemon Squeezy, or your preferred payment processor.</p>
+        </article>
+        <article>
+          <h3>Automatic downloads</h3>
+          <p>After payment, customers receive a download link and purchase summary by email.</p>
+        </article>
+        <article>
+          <h3>Built for trust</h3>
+          <p>Clear details, support expectations, and refund messaging help customers buy with confidence.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section testimonial">
+      <blockquote>
+        "The launch bundle saved us hours. The assets were organized, easy to customize,
+        and ready to ship the same day."
+      </blockquote>
+      <p>- Morgan Lee, independent creator</p>
+    </section>
+
+    <section id="faq" class="section faq">
+      <div class="section-heading">
+        <p class="eyebrow">Questions</p>
+        <h2>Digital product FAQ</h2>
+      </div>
+      <details>
+        <summary>How do customers receive products?</summary>
+        <p>Customers receive a download link after checkout. In production, connect the checkout flow to your digital delivery provider.</p>
+      </details>
+      <details>
+        <summary>Can I customize the products?</summary>
+        <p>Yes. Templates and creative assets are designed to be edited in common tools listed on each product card.</p>
+      </details>
+      <details>
+        <summary>Do purchases include updates?</summary>
+        <p>Purchases include the current files plus future minor updates for the product line.</p>
+      </details>
+    </section>
+
+    <section class="section contact-section">
+      <div class="section-heading">
+        <p class="eyebrow">Need something custom?</p>
+        <h2>Ask about bundles, licenses, or custom assets.</h2>
+        <p>Use the demo inquiry form as a starting point for pre-sale questions and support requests.</p>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label>
+          Name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button class="button button-primary" type="submit">Send inquiry</button>
+        <p class="form-note" id="contact-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Your cart</p>
+        <h2>Ready to checkout?</h2>
+      </div>
+      <button class="icon-button close-cart" type="button" aria-label="Close cart">x</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cart-total">$0</strong>
+      </div>
+      <button class="button button-primary checkout-button" id="checkout-button" type="button">
+        Checkout securely
+      </button>
+      <p class="cart-note" id="checkout-message">
+        Demo checkout: connect this button to your payment provider before selling live products.
+      </p>
+    </div>
+  </aside>
+  <div class="overlay" data-overlay hidden></div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PixelVault. Digital products for modern creators.</p>
+    <a href="mailto:support@pixelvault.example">support@pixelvault.example</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
