@@ -33,7 +33,7 @@ body {
     var(--bg);
 }
 
-body.modal-open {
+body.cart-open {
   overflow: hidden;
 }
 
